@@ -82,6 +82,11 @@ def main():
     # Vérifier la config avant de commencer
     check_config()
 
+    # Vérifier que le fichier existe tôt pour éviter une attente inutile
+    if not os.path.isfile(chemin_audio):
+        print(f"Erreur : fichier introuvable → {chemin_audio}")
+        sys.exit(1)
+
     # Étape 1 : Transcription
     print("[1/2] Transcription en cours...")
     try:
