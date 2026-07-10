@@ -30,7 +30,7 @@ cp .env.example .env
 ## Utilisation
 
 ```bash
-python src/main.py chemin/vers/audio.mp3
+python src/main.py audio_samples/sample.mp4
 ```
 
 Exemple de sortie :
@@ -61,6 +61,15 @@ Compte rendu sauvegardé dans : output/compte_rendu_2026-01-15_143022.md
 ```
 
 Le compte rendu est affiché dans le terminal et sauvegardé dans un fichier Markdown daté dans le dossier `output/`.
+
+## Formats audio supportés
+
+L'API Groq accepte : mp3, mp4, m4a, wav, webm, mpeg, mpga, ogg, flac. Taille max : 25 Mo.
+Un fichier d'exemple est fourni dans `audio_samples/sample.mp4`.
+
+## Modération
+
+Scribe intègre un agent de modération qui vérifie la transcription avant de la passer au LLM. Si le texte contient une tentative de prompt injection (instructions visant à détourner le modèle), le traitement est interrompu et un message d'erreur est affiché. Ça évite qu'un audio malveillant puisse manipuler la sortie du compte rendu.
 
 ## Choix des modèles (Q2)
 
