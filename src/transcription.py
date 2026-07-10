@@ -40,7 +40,6 @@ def transcrire_audio(chemin_fichier):
             transcription = client.audio.transcriptions.create(
                 model=STT_MODEL,
                 file=audio_file,
-                language="fr",
             )
     except Exception as e:
         raise RuntimeError(f"Erreur lors de la transcription : {e}")
